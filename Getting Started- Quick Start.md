@@ -164,17 +164,6 @@ world.afterEvents.worldInitialize.subscribe(() => {
 4. **Fill out the settings** form and save
 5. **Check dynamic content** updates based on your inputs
 
-**What You've Learned**
-
-In this quick start, you've created a guidebook with:
-
-**Multiple pages** with navigation
-**Dynamic text** using player constants and properties  
-**Interactive forms** with various field types
-**Event handling** (on_first_open)
-**Custom actions** registered in TypeScript
-**Property management** for persistent data
-
 **Next Steps**
 
 **Add More Interactivity**
