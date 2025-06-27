@@ -78,29 +78,81 @@ on_first_open:
     value: "true"
 ```
 
-## Page Structure
+## Page Types
 
-### Basic Page
+The Guidebook system supports three distinct page types. **You cannot mix these types** - each page must be exactly one type.
+
+### 1. Content Page (Body + Buttons)
+A content page displays information with optional navigation buttons.
+
 ```markdown
 ---
-title: "Page Title"
+title: "Content Page"
+buttons:
+  - text: "Next Page"
+    action: "navigateTo:next"
+  - text: "Back to Main"
+    action: "navigateTo:main"
 ---
 
-** Markdown Content **
+**Welcome to the Tutorial**
 
-This is the page body content written in markdown.
+This page shows content with navigation buttons.
+You can have as many buttons as needed.
 ```
 
-### Interactive Page
+### 2. Form Page (Fields Only)
+A form page collects input from players. Forms automatically submit when navigating away.
+
 ```markdown
 ---
-title: "Interactive Page (Content with form fields)"
+title: "Settings Form"
+on_submit_action: "save_settings"
 fields:
   - type: "textField"
-    label: "Your input:"
-    property: { name: "user_input", scope: "player" }
+    label: "Your name:"
+    property: { name: "player_name", scope: "player" }
+  - type: "toggle"
+    label: "Enable notifications"
+    property: { name: "notifications", scope: "player" }
 ---
+
+**Configure Your Settings**
+
+Fill out the form above. Your settings will be saved automatically.
 ```
+
+### 3. Dialog Page (Body + Exactly 2 Buttons)
+A dialog page presents a choice with exactly two options.
+
+```markdown
+---
+title: "Confirm Action"
+buttons:
+  - text: "Yes, Delete"
+    action: "delete_item"
+  - text: "Cancel"
+    action: "back"
+---
+
+Are you sure you want to delete this item? This action cannot be undone.
+```
+
+### Invalid Combinations
+These combinations are **NOT allowed**:
+- ❌ Content page with fields (`buttons` + `fields`)
+- ❌ Form page with buttons (`fields` + `buttons`)
+- ❌ Dialog page with fields (`buttons` + `fields` + body)
+- ❌ Dialog page with more or less than 2 buttons
+
+## Page Structure Rules
+
+### Page Components
+- **Title**: All page types can have a title
+- **Body**: Content text (markdown or frontmatter `body`)
+- **Buttons**: Navigation and action buttons
+- **Fields**: Form input fields
+- **Events**: `on_open`, `on_close`, `on_first_open`, `on_submit_action`
 
 ## Navigation System
 

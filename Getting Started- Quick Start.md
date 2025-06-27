@@ -160,16 +160,17 @@ This will execute the guidebook filter, which processes all the markdown files i
 <!-- Add a search page -->
 ---
 title: "Search"
+on_submit_action: "search"
 fields:
   - type: "textField"
     label: "Search for:"
     property: { name: "search_term", scope: "player" }
     placeholder: "Enter search term..."
-buttons:
-  - text: "Search"
-    action: "search"
-on_submit_action: "search"
 ---
+
+**Search the Guidebook**
+
+Enter your search term above. The search will execute automatically when you navigate away from this page.
 ```
 
 **Create Conditional Content**

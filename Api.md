@@ -41,14 +41,10 @@ const guidebook = new Guidebook(guidebookData, {
 
 #### `init(): void`
 
-Initializes the guidebook system. Must be called once after world initialization.
+Initializes the guidebook system. Must be called before world initialization (minecraft requires this to register custom item components).
 
 ```typescript
-import { world } from "@minecraft/server";
-
-world.afterEvents.worldInitialize.subscribe(() => {
-  guidebook.init();
-});
+guidebook.init();
 ```
 
 ## Player Interaction
