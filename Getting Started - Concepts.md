@@ -86,7 +86,7 @@ on_first_open:
 title: "Page Title"
 ---
 
-# Markdown Content
+** Markdown Content **
 
 This is the page body content written in markdown.
 ```
@@ -94,19 +94,12 @@ This is the page body content written in markdown.
 ### Interactive Page
 ```markdown
 ---
-title: "Interactive Page"
-buttons:
-  - text: "Button 1"
-    action: "action1"
-  - text: "Button 2" 
-    action: "action2"
+title: "Interactive Page (Content with form fields)"
 fields:
   - type: "textField"
     label: "Your input:"
     property: { name: "user_input", scope: "player" }
 ---
-
-Content with buttons and form fields.
 ```
 
 ## Navigation System
@@ -286,11 +279,30 @@ on_first_open:
   property: { name: "lives", scope: "player" }
   value: 1
 
-# Trigger script event
+# Trigger script event (runs /scriptevent command)
 - action: "trigger_script_event"
   script_event_id: "my_namespace:custom_event"
   message: "Event data"
+
+# Custom actions (registered in TypeScript)
+- action: "my_custom_action"
+- action: "save_player_data"
+- action: "award_achievement"
 ```
+
+**Built-in Actions:**
+These actions are handled directly by the Guidebook system:
+- `navigateTo:page_id` - Navigate to a specific page
+- `back` - Go back to the previous page
+- `close` - Close the guidebook
+- `search` - Perform a search (when used with search forms)
+- `set_property` - Set a property value
+- `increment_property` - Increase a numeric property
+- `decrement_property` - Decrease a numeric property
+- `trigger_script_event` - Execute `/scriptevent (script_event_id) (message)` Minecraft command
+
+**Custom Actions:**
+Any action name not defined as a built-in action can be registered in TypeScript using `registerAction()`. This allows you to create custom behavior that runs when buttons are clicked or events are triggered. See the [API documentation](./Api) for details on registering custom actions.
 
 ## Page Versioning
 
