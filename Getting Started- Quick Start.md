@@ -95,6 +95,19 @@ fields:
 ---
 ```
 
+You can't have buttons and fields together, but you might have a different page with related controls that you want to be buttons. 
+
+```
+---
+title: "Settings Menu"
+buttons:
+  - text: "Edit Settings"
+    action: "navigateTo:settings"
+  - text: "Reset to Defaults"
+    action: "reset_settings"
+---
+```
+
 ## Step 4: Initialize in TypeScript
 
 In your main script file:
