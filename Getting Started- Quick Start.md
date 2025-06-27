@@ -111,17 +111,7 @@ Volume: {{p:volume_level|50}}%
 Language: {{p:language|English}}
 ```
 
-## Step 4: Generate JSON
-
-Run the Python script to process your markdown files:
-
-```bash
-python tools/guidebook-gen.py '{"output": "packs/behavior/scripts/guidebook.json"}'
-```
-
-This will create a `guidebook.json` file with your page data.
-
-## Step 5: Initialize in TypeScript
+## Step 4: Initialize in TypeScript
 
 In your main script file:
 
@@ -155,6 +145,16 @@ world.afterEvents.worldInitialize.subscribe(() => {
     guidebook.init();
 });
 ```
+
+## Step 5: Generate JSON Data
+
+Run a Regolith profile that has the guidebook filter applied to process your markdown files:
+
+```bash
+regolith run
+```
+
+This will execute the guidebook filter, which processes all the markdown files in your `data/guidebook/` directory and generates the JSON file you configured in your filter settings. The generated JSON file will appear in the output directory specified in your Regolith profile configuration.
 
 ## Step 6: Test Your Guidebook
 

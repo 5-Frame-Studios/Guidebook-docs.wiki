@@ -26,19 +26,27 @@ guidebook.open(player);
 **📚 Documentation Structure**
 
 **Getting Started**
+
 [Installation & Setup](./Getting%20Started%20-%20Installation)
+
 [Quick Start Guide](./Getting%20Started-%20Quick%20Start)
+
 [Basic Concepts](./Getting%20Started%20-%20Concepts)
 
 **Content System**
+
 [Content System Overview](./Content%20System)
+
 [Interactive Elements](./Content%20System%20-%20Interactive%20Elements)
+
 [Text Placeholders](./Content%20System%20-%20Text%20Placeholders)
 
 **Developer API**
+
 [API Reference](./Api)
 
 **Examples & Recipes**
+
 [Complete Examples](./Complete%20Examples)
 
 *This documentation covers both the markdown authoring system and the TypeScript developer API.* 
