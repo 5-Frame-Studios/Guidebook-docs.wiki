@@ -95,14 +95,14 @@ buttons:
 
 versions:
   - value: "true"
-    title: "Tutorial Hub ✅"
+    title: "Tutorial Hub [Complete]"
     body: |
       Great job! You've completed the tutorial system.
       
       **Completed Sections:**
-      - Basic Tutorial: {{p:tutorial_basics_completed|❌}}
-      - Building Guide: {{p:tutorial_building_completed|❌}}
-      - Advanced Features: {{p:tutorial_advanced_completed|❌}}
+      Basic Tutorial: {{p:tutorial_basics_completed|Not Complete}}
+      Building Guide: {{p:tutorial_building_completed|Not Complete}}
+      Advanced Features: {{p:tutorial_advanced_completed|Not Complete}}
       
       You can always return here to review any section.
   - value: "false"
@@ -134,19 +134,19 @@ on_first_open:
     value: "true"
 
 buttons:
-  - text: "✅ Mark as Complete"
+  - text: "Mark as Complete"
     action:
       - action: "set_properties"
         properties:
           - property: { name: "tutorial_basics_completed", scope: "player" }
-            value: "✅ Complete"
+            value: "Complete"
           - property: { name: "tutorial_basics_completion_date", scope: "player" }
             value: "{{parser:current_date}}"
       - "tutorial_basics_complete"
       - "navigateTo:tutorial"
-  - text: "📖 Next: Building Guide"
+  - text: "Next: Building Guide"
     action: "navigateTo:tutorial/building"
-  - text: "🔙 Back to Tutorial Hub"
+  - text: "Back to Tutorial Hub"
     action: "back"
 ---
 
@@ -242,13 +242,13 @@ fields:
     tooltip: "Your local time zone for event scheduling"
 
 buttons:
-  - text: "💾 Save Settings"
+  - text: "Save Settings"
     action: "back"
     icon: "textures/ui/check"
-  - text: "🔄 Reset to Defaults"
+  - text: "Reset to Defaults"
     action: "reset_player_settings"
     icon: "textures/items/barrier"
-  - text: "🏠 Back to Main"
+  - text: "Back to Main"
     action: "navigateTo:main"
     icon: "textures/ui/home"
 ---
@@ -286,10 +286,10 @@ fields:
     tooltip: "Search through all guidebook pages for information"
 
 buttons:
-  - text: "🔍 Search"
+  - text: "Search"
     action: "search"
     icon: "textures/items/spyglass"
-  - text: "🏠 Back to Main"
+  - text: "Back to Main"
     action: "navigateTo:main"
     icon: "textures/ui/home"
 ---
@@ -369,7 +369,7 @@ guidebook.registerAction("save_player_settings", (player, formValues) => {
     guidebook.propertyManager.setProperty(player, { name: "server_announcements", scope: "player" }, announcements);
     guidebook.propertyManager.setProperty(player, { name: "timezone", scope: "player" }, timezone);
     
-    player.sendMessage("§a✅ Settings saved successfully!");
+    player.sendMessage("§aSettings saved successfully!");
     
     // Log settings change
     console.log(`${player.name} updated their settings`);
@@ -386,12 +386,12 @@ guidebook.registerAction("reset_player_settings", (player) => {
   guidebook.propertyManager.setProperty(player, { name: "server_announcements", scope: "player" }, true);
   guidebook.propertyManager.setProperty(player, { name: "timezone", scope: "player" }, 0);
   
-  player.sendMessage("§6🔄 Settings reset to defaults!");
+  player.sendMessage("§6Settings reset to defaults!");
   guidebook.navigateTo(player, "settings");
 });
 
 guidebook.registerAction("tutorial_basics_complete", (player) => {
-  player.sendMessage("§a🎉 Congratulations! You've completed the basic tutorial!");
+  player.sendMessage("§aCongratulations! You've completed the basic tutorial!");
   player.runCommand("give @s diamond 1");
   
   // Check if all tutorials are complete
@@ -401,7 +401,7 @@ guidebook.registerAction("tutorial_basics_complete", (player) => {
   
   if (basicsComplete && buildingComplete && advancedComplete) {
     guidebook.propertyManager.setProperty(player, { name: "tutorial_completed", scope: "player" }, "true");
-    player.sendMessage("§6🏆 You've completed ALL tutorials! You're now a server expert!");
+    player.sendMessage("§6You've completed ALL tutorials! You're now a server expert!");
     player.runCommand("give @s emerald 5");
   }
 });
@@ -410,14 +410,14 @@ guidebook.registerAction("give_welcome_kit", (player) => {
   player.runCommand("give @s bread 10");
   player.runCommand("give @s wooden_sword 1");
   player.runCommand("give @s wooden_pickaxe 1");
-  player.sendMessage("§a🎁 Welcome kit received!");
+  player.sendMessage("§aWelcome kit received!");
   
   guidebook.propertyManager.setProperty(player, { name: "welcome_kit_received", scope: "player" }, "true");
 });
 
 // Event hooks
 guidebook.eventManager.onFirstPageOpen("main", (player) => {
-  player.sendMessage("§6📖 Welcome to the server guidebook!");
+  player.sendMessage("§6Welcome to the server guidebook!");
   
   // Check if they need a welcome kit
   const hasWelcomeKit = guidebook.propertyManager.getProperty(player, { name: "welcome_kit_received", scope: "player" });
@@ -426,8 +426,8 @@ guidebook.eventManager.onFirstPageOpen("main", (player) => {
       const welcomePage = Guidebook.createActionPage()
         .title("Welcome New Player!")
         .body(`Hello ${player.name}! Since this is your first time opening the guidebook, would you like a welcome kit to get started?`)
-        .addButton("🎁 Yes, give me the kit!", "give_welcome_kit")
-        .addButton("📖 No thanks, just show the guidebook", "navigateTo:main")
+        .addButton("Yes, give me the kit!", "give_welcome_kit")
+        .addButton("No thanks, just show the guidebook", "navigateTo:main")
         .build();
       
       Guidebook.showPage(player, welcomePage);
@@ -460,7 +460,7 @@ world.afterEvents.playerSpawn.subscribe((event) => {
   if (!hasGuidebook) {
     system.runTimeout(() => {
       player.runCommand("give @s my_namespace:guidebook 1");
-      player.sendMessage("§a📖 You received a guidebook! Use it to learn about the server.");
+      player.sendMessage("§aYou received a guidebook! Use it to learn about the server.");
       guidebook.propertyManager.setProperty(player, { name: "has_guidebook_item", scope: "player" }, "true");
     }, 60); // Wait 3 seconds after spawn
   }
@@ -497,9 +497,9 @@ versions:
       3. Set up your home base
       4. Join our community Discord
     buttons:
-      - text: "🎓 Start Tutorial"
+      - text: "Start Tutorial"
         action: "navigateTo:tutorial"
-      - text: "📜 Read Rules"
+      - text: "Read Rules"
         action: "navigateTo:rules"
         
   - value: "intermediate"
@@ -511,9 +511,9 @@ versions:
       **Play Time:** {{p:total_playtime|0}} hours
       **Level:** {{p:player_level|1}}
     buttons:
-      - text: "📊 View Full Stats"
+      - text: "View Full Stats"
         action: "navigateTo:player-stats"
-      - text: "🏆 Achievements"
+      - text: "Achievements"
         action: "navigateTo:achievements"
         
   - value: "veteran"
@@ -525,9 +525,9 @@ versions:
       **Total Play Time:** {{p:total_playtime|0}} hours
       **Achievements:** {{p:achievements_unlocked|0}}/{{w:total_achievements|50}}
     buttons:
-      - text: "👑 Veteran Features"
+      - text: "Veteran Features"
         action: "navigateTo:veteran-features"
-      - text: "🎖️ Leaderboards"
+      - text: "Leaderboards"
         action: "navigateTo:leaderboards"
 
 version_control_property:
@@ -548,13 +548,13 @@ on_open:
     message: "{{c:player_name}}"
 
 buttons:
-  - text: "🎯 Active Quest: {{p:daily_quest_name|No Quest}}"
+  - text: "Active Quest: {{p:daily_quest_name|No Quest}}"
     action: "view_daily_quest"
-  - text: "✅ Complete Current Quest"
+  - text: "Complete Current Quest"
     action: "complete_daily_quest"
-  - text: "🔄 Get New Quest"
+  - text: "Get New Quest"
     action: "get_new_daily_quest"
-  - text: "🏆 Quest History"
+  - text: "Quest History"
     action: "navigateTo:quest-history"
 ---
 
@@ -574,11 +574,11 @@ Complete daily quests to earn rewards and experience!
 **Quest Streak:** {{p:quest_streak|0}} days
 
 **Available Quest Types**
-🏗️ **Building Quests** - Construct specific structures
-⛏️ **Mining Quests** - Collect certain materials
-🌾 **Farming Quests** - Grow and harvest crops
-🗡️ **Combat Quests** - Defeat specific mobs
-🎣 **Fishing Quests** - Catch specific fish
+**Building Quests** - Construct specific structures
+**Mining Quests** - Collect certain materials
+**Farming Quests** - Grow and harvest crops
+**Combat Quests** - Defeat specific mobs
+**Fishing Quests** - Catch specific fish
 ```
 
 This complete example demonstrates:

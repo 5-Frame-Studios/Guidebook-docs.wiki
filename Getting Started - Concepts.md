@@ -370,13 +370,13 @@ property: { name: "data", scope: "world" }
 ---
 title: "Main Menu"
 buttons:
-  - text: "📚 Tutorial"
+  - text: "Tutorial"
     action: "navigateTo:tutorial"
-  - text: "📖 Reference"
+  - text: "Reference"
     action: "navigateTo:reference"
-  - text: "⚙️ Settings"
+  - text: "Settings"
     action: "navigateTo:settings"
-  - text: "🔍 Search"
+  - text: "Search"
     action: "navigateTo:search"
 ---
 

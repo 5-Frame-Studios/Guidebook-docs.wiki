@@ -349,9 +349,9 @@ Preferred language: {{p:language|0}}
 ### Progress Tracking
 ```markdown
 **Tutorial Progress:**
-Basic Tutorial: {{p:tutorial_basic|❌ Not Started}}
-Advanced Tutorial: {{p:tutorial_advanced|❌ Not Started}}
-Expert Tutorial: {{p:tutorial_expert|❌ Not Started}}
+Basic Tutorial: {{p:tutorial_basic|Not Started}}
+Advanced Tutorial: {{p:tutorial_advanced|Not Started}}
+Expert Tutorial: {{p:tutorial_expert|Not Started}}
 
 **Completion Rate:** {{p:tutorial_completion_rate|0}}%
 ```
