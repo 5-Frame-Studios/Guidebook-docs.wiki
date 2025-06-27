@@ -244,13 +244,13 @@ Your health: {{parser:player_health}}/20
 ---
 title: "Main Menu"
 buttons:
-  - text: "🎓 Tutorial"
+  - text: "Tutorial"
     action: "navigateTo:tutorial"
-  - text: "⚙️ Settings" 
+  - text: "Settings" 
     action: "navigateTo:settings"
-  - text: "🔍 Search"
+  - text: "Search"
     action: "navigateTo:search"
-  - text: "❓ Help"
+  - text: "Help"
     action: "navigateTo:help"
 ---
 ```
@@ -273,9 +273,9 @@ You've viewed this page {{p:page_views|0}} times!
 ---
 title: "Confirm Action"
 buttons:
-  - text: "✅ Yes, Continue"
+  - text: "Yes, Continue"
     action: "dangerous_action"
-  - text: "❌ Cancel"
+  - text: "Cancel"
     action: "back"
 ---
 
@@ -284,7 +284,7 @@ Are you sure you want to perform this action? This cannot be undone.
 
 **Resources**
 
-[Content System Overview](./Content%20System.md) - All configuration options
-[Interactive Elements](./Content%20System%20-%20Interactive%20Elements.md) - Buttons and form fields
-[Text Placeholders](./Content%20System%20-%20Text%20Placeholders.md) - Dynamic data management
-[API Reference](./Api.md) - Register custom behavior 
+[Content System Overview](./Content%20System) - All configuration options
+[Interactive Elements](./Content%20System%20-%20Interactive%20Elements) - Buttons and form fields
+[Text Placeholders](./Content%20System%20-%20Text%20Placeholders) - Dynamic data management
+[API Reference](./Api) - Register custom behavior 
