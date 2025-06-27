@@ -49,17 +49,17 @@ buttons:
     icon: "textures/items/command_block"
 ---
 
-# Welcome to {{w:server_name|Our Server}}!
+**Welcome to {{w:server_name|Our Server}}!**
 
 Hello **{{c:player_name}}**! Welcome to our Minecraft server.
 
-## Quick Stats
-- **Your Level:** {{p:player_level|1}}
-- **Time Played:** {{p:time_played|0}} hours
-- **Tutorial Complete:** {{p:tutorial_completed|No}}
-- **Guidebook Opens:** {{p:guidebook_opens|1}}
+**Quick Stats**
+**Your Level:** {{p:player_level|1}}
+**Time Played:** {{p:time_played|0}} hours
+**Tutorial Complete:** {{p:tutorial_completed|No}}
+**Guidebook Opens:** {{p:guidebook_opens|1}}
 
-## Getting Started
+**Getting Started**
 
 If this is your first time here, we recommend starting with the **Tutorial** to learn the basics. Make sure to read our **Server Rules** to understand our community guidelines.
 
@@ -150,37 +150,37 @@ buttons:
     action: "back"
 ---
 
-# Basic Tutorial
+**Basic Tutorial**
 
 Welcome to the basic tutorial, {{c:player_name}}!
 
-## Server Basics
+**Server Basics**
 
-### 1. Getting Started
-- **Spawn Protection:** You're safe in the spawn area
-- **Claims:** Use `/claim` to protect your builds
-- **Economy:** Earn money with `/jobs` and spend at `/shop`
+**1. Getting Started**
+**Spawn Protection:** You're safe in the spawn area
+**Claims:** Use `claim` to protect your builds
+**Economy:** Earn money with `jobs` and spend at `shop`
 
-### 2. Essential Commands
-- `/spawn` - Return to spawn
-- `/home` - Go to your home (set with `/sethome`)
-- `/tpa <player>` - Request to teleport to a player
-- `/msg <player> <message>` - Send a private message
+**2. Essential Commands**
+`spawn` - Return to spawn
+`home` - Go to your home (set with `sethome`)
+`tpa <player>` - Request to teleport to a player
+`msg <player> <message>` - Send a private message
 
-### 3. Server Rules Summary
-- Be respectful to all players
-- No griefing or stealing
-- Keep chat family-friendly
-- Ask for help if you need it!
+**3. Server Rules Summary**
+Be respectful to all players
+No griefing or stealing
+Keep chat family-friendly
+Ask for help if you need it!
 
-### 4. Getting Help
-- Use `/help` for command list
-- Ask questions in chat - our community is friendly!
-- Contact staff with `/ticket <message>`
+**4. Getting Help**
+Use `help` for command list
+Ask questions in chat - our community is friendly!
+Contact staff with `ticket <message>`
 
-## Your Progress
-- Tutorial Started: {{p:tutorial_basics_started|false}}
-- Completion Status: {{p:tutorial_basics_completed|Not Complete}}
+**Your Progress**
+Tutorial Started: {{p:tutorial_basics_started|false}}
+Completion Status: {{p:tutorial_basics_completed|Not Complete}}
 
 Click "Mark as Complete" when you've read everything!
 ```
@@ -253,18 +253,18 @@ buttons:
     icon: "textures/ui/home"
 ---
 
-# Player Settings
+**Player Settings**
 
 Customize your server experience below.
 
-## Current Settings
-- **Display Name:** {{p:display_name|{{c:player_name}}}}
-- **Language:** {{p:language|English}}
-- **Chat Volume:** {{p:chat_volume|70}}%
-- **Join/Leave Messages:** {{p:join_leave_messages|Enabled}}
-- **Private Messages:** {{p:allow_private_messages|Enabled}}
-- **Announcements:** {{p:server_announcements|Enabled}}
-- **Time Zone:** {{p:timezone|UTC}}
+**Current Settings**
+**Display Name:** {{p:display_name|{{c:player_name}}}}
+**Language:** {{p:language|English}}
+**Chat Volume:** {{p:chat_volume|70}}%
+**Join/Leave Messages:** {{p:join_leave_messages|Enabled}}
+**Private Messages:** {{p:allow_private_messages|Enabled}}
+**Announcements:** {{p:server_announcements|Enabled}}
+**Time Zone:** {{p:timezone|UTC}}
 
 Fill out the form above and click "Save Settings" to apply your changes.
 
@@ -294,19 +294,19 @@ buttons:
     icon: "textures/ui/home"
 ---
 
-# Search Guidebook
+**Search Guidebook**
 
 Use the search function to quickly find information across all guidebook pages.
 
-## Recent Searches
-- Last search: {{p:search_term|None}}
-- Search count: {{p:search_count|0}}
+**Recent Searches**
+Last search: {{p:search_term|None}}
+Search count: {{p:search_count|0}}
 
-## Quick Links
-- **Tutorial:** Search for "tutorial" or "guide"
-- **Commands:** Search for "command" or "help"
-- **Rules:** Search for "rules" or "policy"
-- **Settings:** Search for "settings" or "config"
+**Quick Links**
+**Tutorial:** Search for tutorial or guide
+**Commands:** Search for command or help
+**Rules:** Search for rules or policy
+**Settings:** Search for settings or config
 
 Enter your search term above and click "Search" to find relevant pages.
 ```
@@ -479,9 +479,9 @@ world.beforeEvents.chatSend.subscribe((event) => {
 export { guidebook };
 ```
 
-## Example 3: Advanced Features
+**Example 3: Advanced Features**
 
-### Conditional Content System
+**Conditional Content System**
 ```markdown
 <!-- data/guidebook/player-dashboard.md -->
 ---
@@ -537,7 +537,7 @@ version_control_property:
 ---
 ```
 
-### Dynamic Quest System
+**Dynamic Quest System**
 ```markdown
 <!-- data/guidebook/quests.md -->
 ---
@@ -558,27 +558,27 @@ buttons:
     action: "navigateTo:quest-history"
 ---
 
-# Daily Quests
+**Daily Quests**
 
 Complete daily quests to earn rewards and experience!
 
-## Current Quest
+**Current Quest**
 **Quest:** {{p:daily_quest_name|No active quest}}
 **Description:** {{p:daily_quest_description|Get a new quest to start!}}
 **Progress:** {{p:daily_quest_progress|0}}/{{p:daily_quest_target|0}}
 **Reward:** {{p:daily_quest_reward|Unknown}}
 
-## Quest Stats
-- **Quests Completed Today:** {{p:daily_quests_completed|0}}
-- **Total Quests Completed:** {{p:total_quests_completed|0}}
-- **Quest Streak:** {{p:quest_streak|0}} days
+**Quest Stats**
+**Quests Completed Today:** {{p:daily_quests_completed|0}}
+**Total Quests Completed:** {{p:total_quests_completed|0}}
+**Quest Streak:** {{p:quest_streak|0}} days
 
-## Available Quest Types
-- 🏗️ **Building Quests** - Construct specific structures
-- ⛏️ **Mining Quests** - Collect certain materials
-- 🌾 **Farming Quests** - Grow and harvest crops
-- 🗡️ **Combat Quests** - Defeat specific mobs
-- 🎣 **Fishing Quests** - Catch specific fish
+**Available Quest Types**
+🏗️ **Building Quests** - Construct specific structures
+⛏️ **Mining Quests** - Collect certain materials
+🌾 **Farming Quests** - Grow and harvest crops
+🗡️ **Combat Quests** - Defeat specific mobs
+🎣 **Fishing Quests** - Catch specific fish
 ```
 
 This complete example demonstrates:

@@ -349,9 +349,9 @@ Preferred language: {{p:language|0}}
 ### Progress Tracking
 ```markdown
 **Tutorial Progress:**
-- Basic Tutorial: {{p:tutorial_basic|❌ Not Started}}
-- Advanced Tutorial: {{p:tutorial_advanced|❌ Not Started}}
-- Expert Tutorial: {{p:tutorial_expert|❌ Not Started}}
+Basic Tutorial: {{p:tutorial_basic|❌ Not Started}}
+Advanced Tutorial: {{p:tutorial_advanced|❌ Not Started}}
+Expert Tutorial: {{p:tutorial_expert|❌ Not Started}}
 
 **Completion Rate:** {{p:tutorial_completion_rate|0}}%
 ```
@@ -359,27 +359,27 @@ Preferred language: {{p:language|0}}
 ### Player Statistics
 ```markdown
 **{{c:player_name}}'s Stats:**
-- Level: {{p:level|1}}
-- Experience: {{p:xp|0}}/{{p:xp_needed|100}}
-- Play Time: {{p:playtime|0}} hours
-- Last Seen: {{p:last_seen|Now}}
+Level: {{p:level|1}}
+Experience: {{p:xp|0}}/{{p:xp_needed|100}}
+Play Time: {{p:playtime|0}} hours
+Last Seen: {{p:last_seen|Now}}
 ```
 
 ### Server Information
 ```markdown
 **Server Status:**
-- Name: {{w:server_name|Default Server}}
-- Version: {{w:server_version|1.0.0}}
-- Uptime: {{parser:server_uptime}}
-- Players: {{parser:online_count}}/{{w:max_players|20}}
+Name: {{w:server_name|Default Server}}
+Version: {{w:server_version|1.0.0}}
+Uptime: {{parser:server_uptime}}
+Players: {{parser:online_count}}/{{w:max_players|20}}
 ```
 
 ### Dynamic Content
 ```markdown
 **Today's Information:**
-- Date: {{parser:current_date}}
-- Time: {{parser:current_time}}
-- Weather: {{parser:weather}}
-- Featured Item: {{w:daily_featured_item|Diamond}}
-- Server Message: {{w:daily_message|Have a great day!}}
+Date: {{parser:current_date}}
+Time: {{parser:current_time}}
+Weather: {{parser:weather}}
+Featured Item: {{w:daily_featured_item|Diamond}}
+Server Message: {{w:daily_message|Have a great day!}}
 ``` 

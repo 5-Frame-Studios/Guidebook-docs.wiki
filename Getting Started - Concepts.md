@@ -380,7 +380,7 @@ buttons:
     action: "navigateTo:search"
 ---
 
-# Welcome to the Guidebook
+**Welcome to the Guidebook**
 
 Choose a section to get started.
 ```
@@ -395,7 +395,7 @@ on_open:
     value: "tutorial_progress"
 ---
 
-# Your Progress
+**Your Progress**
 
 Tutorial completed: {{p:tutorial_completed|false}}
 Pages visited: {{p:pages_visited|0}}

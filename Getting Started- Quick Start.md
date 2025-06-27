@@ -100,15 +100,15 @@ buttons:
     action: "reset_settings"
 ---
 
-# Settings
+**Settings**
 
 Configure your preferences below:
 
 **Current Settings:**
-- Display Name: {{p:display_name|{{c:player_name}}}}
-- Notifications: {{p:notifications_enabled|true}}
-- Volume: {{p:volume_level|50}}%
-- Language: {{p:language|English}}
+Display Name: {{p:display_name|{{c:player_name}}}}
+Notifications: {{p:notifications_enabled|true}}
+Volume: {{p:volume_level|50}}%
+Language: {{p:language|English}}
 ```
 
 ## Step 4: Generate JSON
@@ -164,20 +164,20 @@ world.afterEvents.worldInitialize.subscribe(() => {
 4. **Fill out the settings** form and save
 5. **Check dynamic content** updates based on your inputs
 
-## What You've Learned
+**What You've Learned**
 
 In this quick start, you've created a guidebook with:
 
-- ✅ **Multiple pages** with navigation
-- ✅ **Dynamic text** using player constants and properties  
-- ✅ **Interactive forms** with various field types
-- ✅ **Event handling** (on_first_open)
-- ✅ **Custom actions** registered in TypeScript
-- ✅ **Property management** for persistent data
+**Multiple pages** with navigation
+**Dynamic text** using player constants and properties  
+**Interactive forms** with various field types
+**Event handling** (on_first_open)
+**Custom actions** registered in TypeScript
+**Property management** for persistent data
 
-## Next Steps
+**Next Steps**
 
-### Add More Interactivity
+**Add More Interactivity**
 
 ```markdown
 <!-- Add a search page -->
@@ -195,7 +195,7 @@ on_submit_action: "search"
 ---
 ```
 
-### Create Conditional Content
+**Create Conditional Content**
 
 ```markdown
 <!-- Show different content based on tutorial completion -->
@@ -218,7 +218,7 @@ version_control_property:
 ---
 ```
 
-### Add Custom Text Parsers
+**Add Custom Text Parsers**
 
 ```typescript
 // Add dynamic content
@@ -237,9 +237,9 @@ Current time: {{parser:current_time}}
 Your health: {{parser:player_health}}/20
 ```
 
-## Common Patterns
+**Common Patterns**
 
-### Navigation Menu
+**Navigation Menu**
 ```markdown
 ---
 title: "Main Menu"
@@ -255,7 +255,7 @@ buttons:
 ---
 ```
 
-### Progress Tracking
+**Progress Tracking**
 ```markdown
 ---
 title: "Progress"
@@ -268,7 +268,7 @@ on_open:
 You've viewed this page {{p:page_views|0}} times!
 ```
 
-### Confirmation Dialog
+**Confirmation Dialog**
 ```markdown
 ---
 title: "Confirm Action"
@@ -282,9 +282,9 @@ buttons:
 Are you sure you want to perform this action? This cannot be undone.
 ```
 
-## Resources
+**Resources**
 
-- [Content System Overview](./Content%20System.md) - All configuration options
-- [Interactive Elements](./Content%20System%20-%20Interactive%20Elements.md) - Buttons and form fields
-- [Text Placeholders](./Content%20System%20-%20Text%20Placeholders.md) - Dynamic data management
-- [API Reference](./Api.md) - Register custom behavior 
+[Content System Overview](./Content%20System.md) - All configuration options
+[Interactive Elements](./Content%20System%20-%20Interactive%20Elements.md) - Buttons and form fields
+[Text Placeholders](./Content%20System%20-%20Text%20Placeholders.md) - Dynamic data management
+[API Reference](./Api.md) - Register custom behavior 

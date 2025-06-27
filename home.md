@@ -2,7 +2,7 @@
 
 Welcome to the Guidebook System - a comprehensive interactive guidebook framework for Minecraft Bedrock Edition. This system allows you to create dynamic, interactive pages with forms, buttons, and property management for players.
 
-## 🚀 Quick Start
+**🚀 Quick Start**
 
 ```typescript
 import { Guidebook, Guidebookdata } from  './Guidebook';
@@ -23,22 +23,22 @@ guidebook.init();
 guidebook.open(player);
 ```
 
-## 📚 Documentation Structure
+**📚 Documentation Structure**
 
-### Getting Started
-- [Installation & Setup](./Getting%20Started%20-%20Installation)
-- [Quick Start Guide](./Getting%20Started-%20Quick%20Start)
-- [Basic Concepts](./Getting%20Started%20-%20Concepts)
+**Getting Started**
+[Installation & Setup](./Getting%20Started%20-%20Installation)
+[Quick Start Guide](./Getting%20Started-%20Quick%20Start)
+[Basic Concepts](./Getting%20Started%20-%20Concepts)
 
-### Content System
-- [Content System Overview](./Content%20System)
-- [Interactive Elements](./Content%20System%20-%20Interactive%20Elements)
-- [Text Placeholders](./Content%20System%20-%20Text%20Placeholders)
+**Content System**
+[Content System Overview](./Content%20System)
+[Interactive Elements](./Content%20System%20-%20Interactive%20Elements)
+[Text Placeholders](./Content%20System%20-%20Text%20Placeholders)
 
-### Developer API
-- [API Reference](./Api)
+**Developer API**
+[API Reference](./Api)
 
-### Examples & Recipes
-- [Complete Examples](./Complete%20Examples)
+**Examples & Recipes**
+[Complete Examples](./Complete%20Examples)
 
 *This documentation covers both the markdown authoring system and the TypeScript developer API.* 
