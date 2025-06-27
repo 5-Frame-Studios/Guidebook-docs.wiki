@@ -7,7 +7,7 @@ Interactive elements make your guidebook pages dynamic and engaging. This guide 
 **You cannot mix buttons and fields on the same page.** Pages must be exactly one of these types:
 
 - **Content Page**: Has `buttons` (and optional body content) for navigation and actions
-- **Form Page**: Has `fields` (and optional body content) for data collection only  
+- **Form Page**: Has `fields` for data collection only  
 - **Dialog Page**: Has exactly 2 `buttons` (and body content) for confirmation dialogs
 
 Forms automatically submit when navigating away - no submit button is needed or allowed.
