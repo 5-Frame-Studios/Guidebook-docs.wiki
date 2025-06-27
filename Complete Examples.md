@@ -32,19 +32,19 @@ on_open:
     value: 1
 
 buttons:
-  - text: "📚 Tutorial"
+  - text: "Tutorial"
     action: "navigateTo:tutorial"
     icon: "textures/items/book_writable"
-  - text: "📜 Server Rules"
+  - text: "Server Rules"
     action: "navigateTo:rules"
     icon: "textures/items/paper"
-  - text: "⚙️ Settings"
+  - text: "Settings"
     action: "navigateTo:settings"
     icon: "textures/items/compass_item"
-  - text: "🔍 Search"
+  - text: "Search"
     action: "navigateTo:search"
     icon: "textures/items/spyglass"
-  - text: "💬 Commands"
+  - text: "Commands"
     action: "navigateTo:commands"
     icon: "textures/items/command_block"
 ---
@@ -80,16 +80,16 @@ on_first_open:
     value: "true"
 
 buttons:
-  - text: "🎯 Basic Tutorial"
+  - text: "Basic Tutorial"
     action: "navigateTo:tutorial/basics"
     icon: "textures/items/arrow"
-  - text: "🏗️ Building Guide"
+  - text: "Building Guide"
     action: "navigateTo:tutorial/building"
     icon: "textures/blocks/crafting_table_top"
-  - text: "⚡ Advanced Features"
+  - text: "Advanced Features"
     action: "navigateTo:tutorial/advanced"
     icon: "textures/items/nether_star"
-  - text: "🏠 Back to Main"
+  - text: "Back to Main"
     action: "navigateTo:main"
     icon: "textures/ui/home"
 
