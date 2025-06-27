@@ -329,14 +329,6 @@ Use the search function to quickly find information across all guidebook pages.
 **Recent Searches**
 Last search: {{p:search_term|None}}
 
-**Quick Links**
-**Tutorial:** Search for tutorial or guide
-**Commands:** Search for command or help
-**Rules:** Search for rules or policy
-**Settings:** Search for settings or config
-
-Enter your search term above. The search will execute automatically when you navigate away from this page.
-
 ```
 
 **Search Results for "{{p:search_term|none}}"**
