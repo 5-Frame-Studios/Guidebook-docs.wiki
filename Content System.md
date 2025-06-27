@@ -7,11 +7,11 @@ This is the complete reference for all frontmatter options available in guideboo
 **IMPORTANT:** Pages must be exactly one of these three types:
 
 1. **Content Page**: `buttons` + `body` (optional) - Navigation and content display
-2. **Form Page**: `fields` + `body` (optional) - Data collection only
+2. **Form Page**: `fields` - Data collection only
 3. **Dialog Page**: exactly 2 `buttons` + `body` - Confirmation dialogs
 
 **Invalid combinations:**
-- ❌ `buttons` + `fields` (cannot mix content and form elements)
+- ❌ `body` + `fields` or `buttons` + `fields`  (cannot mix content and form elements)
 - ❌ Dialog with ≠ 2 buttons (dialogs must have exactly two choices)
 - ❌ Form with buttons (forms have their own submit button)
 
