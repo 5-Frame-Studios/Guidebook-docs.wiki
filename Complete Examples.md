@@ -328,7 +328,6 @@ Use the search function to quickly find information across all guidebook pages.
 
 **Recent Searches**
 Last search: {{p:search_term|None}}
-Search count: {{p:search_count|0}}
 
 **Quick Links**
 **Tutorial:** Search for tutorial or guide
