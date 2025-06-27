@@ -319,6 +319,22 @@ fields:
     tooltip: "Search through all guidebook pages for information"
 ---
 
+```
+### Search Page (Page)
+```markdown
+<!-- data/guidebook/search.md -->
+---
+title: "Search Homepage"
+
+buttons:
+  - text: "New Search"
+    action: "navigateTo:search"
+    icon: "textures/items/spyglass"
+  - text: "Back to Main"
+    action: "navigateTo:main"
+    icon: "textures/ui/home"
+---
+
 **Search Guidebook**
 
 Use the search function to quickly find information across all guidebook pages.
@@ -334,21 +350,8 @@ Search count: {{p:search_count|0}}
 **Settings:** Search for settings or config
 
 Enter your search term above. The search will execute automatically when you navigate away from this page.
-```
 
-### Search Results Page (Content)
-```markdown
-<!-- data/guidebook/search-results.md -->
----
-title: "Search Results"
-buttons:
-  - text: "New Search"
-    action: "navigateTo:search"
-    icon: "textures/items/spyglass"
-  - text: "Back to Main"
-    action: "navigateTo:main"
-    icon: "textures/ui/home"
----
+```
 
 **Search Results for "{{p:search_term|none}}"**
 
