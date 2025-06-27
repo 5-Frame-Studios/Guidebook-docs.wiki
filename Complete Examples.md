@@ -330,15 +330,6 @@ Use the search function to quickly find information across all guidebook pages.
 Last search: {{p:search_term|None}}
 
 ```
-
-**Search Results for "{{p:search_term|none}}"**
-
-**Results:**
-{{p:search_results|No results found. Try different keywords.}}
-
-**Search again or return to the main menu using the buttons above.**
-```
-
 ## Example 2: TypeScript Integration
 
 Complete TypeScript setup with custom actions and text parsers.
