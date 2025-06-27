@@ -1,6 +1,6 @@
 # Guidebook System Documentation
 
-Welcome to the Guidebook System - a comprehensive interactive guidebook framework for Minecraft Bedrock Edition. This system allows you to create dynamic, interactive pages with forms, buttons, and property management for players.
+Welcome to the `@5-frame-studios/Guidebook` system. This system allows you to create dynamic, interactive pages with forms, buttons, and property management for players. All while having non-developers edit easy to understand markdown files.
 
 **🚀 Quick Start**
 
