@@ -26,35 +26,19 @@ guidebook.open(player);
 ## 📚 Documentation Structure
 
 ### Getting Started
-- [Installation & Setup](./getting-started/installation)
-- [Quick Start Guide](./getting-started/quick-start)
-- [Basic Concepts](./getting-started/concepts)
+- [Installation & Setup](./Getting%20Started%20-%20Installation.md)
+- [Quick Start Guide](./Getting%20Started-%20Quick%20Start.md)
+- [Basic Concepts](./Getting%20Started%20-%20Concepts.md)
 
-### Markdown Guide
-- [Frontmatter Reference](./markdown/frontmatter)
-- [Page Structure](./markdown/page-structure)
-- [Interactive Elements](./markdown/interactive-elements)
-- [Property System](./markdown/properties)
-- [Text Placeholders](./markdown/text-placeholders)
+### Content System
+- [Content System Overview](./Content%20System.md)
+- [Interactive Elements](./Content%20System%20-%20Interactive%20Elements.md)
+- [Text Placeholders](./Content%20System%20-%20Text%20Placeholders.md)
 
 ### Developer API
-- [Core API Reference](./api/core-api)
-- [Manager APIs](./api/managers)
-- [Custom Actions](./api/custom-actions)
-- [Text Parsers](./api/text-parsers)
-- [Event Hooks](./api/event-hooks)
-- [Item Integration](./api/item-integration)
-
-### Advanced Features
-- [Search System](./advanced/search)
-- [Page Versioning](./advanced/versioning)
-- [Debug Tools](./advanced/debugging)
-- [Property Management](./advanced/properties)
+- [API Reference](./Api.md)
 
 ### Examples & Recipes
-- [Common Patterns](./examples/patterns)
-- [Complete Examples](./examples/complete)
-- [Tutorial System](./examples/tutorial-system)
-- [Settings System](./examples/settings-system)
+- [Complete Examples](./Complete%20Examples.md)
 
 *This documentation covers both the markdown authoring system and the TypeScript developer API.* 

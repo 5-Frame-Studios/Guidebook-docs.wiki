@@ -204,9 +204,9 @@ python guidebook-gen.py '{"output": "custom/path/guidebook.json"}'
 
 ## Next Steps
 
-- [Quick Start Guide](./quick-start.md) - Create your first interactive page
-- [Basic Concepts](./concepts.md) - Understand the core concepts
-- [Frontmatter Reference](../markdown/frontmatter.md) - Learn all configuration options
+- [Quick Start Guide](./Getting%20Started-%20Quick%20Start.md) - Create your first interactive page
+- [Basic Concepts](./Getting%20Started%20-%20Concepts.md) - Understand the core concepts
+- [Content System Overview](./Content%20System.md) - Learn all configuration options
 
 ## Troubleshooting
 

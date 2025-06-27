@@ -284,7 +284,7 @@ Are you sure you want to perform this action? This cannot be undone.
 
 ## Resources
 
-- [Frontmatter Reference](../markdown/frontmatter.md) - All configuration options
-- [Interactive Elements](../markdown/interactive-elements.md) - Buttons and form fields
-- [Property System](../markdown/properties.md) - Dynamic data management
-- [Custom Actions API](../api/custom-actions.md) - Register custom behavior 
+- [Content System Overview](./Content%20System.md) - All configuration options
+- [Interactive Elements](./Content%20System%20-%20Interactive%20Elements.md) - Buttons and form fields
+- [Text Placeholders](./Content%20System%20-%20Text%20Placeholders.md) - Dynamic data management
+- [API Reference](./Api.md) - Register custom behavior 
