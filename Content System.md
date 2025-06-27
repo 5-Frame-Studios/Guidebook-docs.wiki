@@ -2,6 +2,19 @@
 
 This is the complete reference for all frontmatter options available in guidebook markdown files.
 
+## Page Type Constraints
+
+**IMPORTANT:** Pages must be exactly one of these three types:
+
+1. **Content Page**: `buttons` + `body` (optional) - Navigation and content display
+2. **Form Page**: `fields` + `body` (optional) - Data collection only
+3. **Dialog Page**: exactly 2 `buttons` + `body` - Confirmation dialogs
+
+**Invalid combinations:**
+- ❌ `buttons` + `fields` (cannot mix content and form elements)
+- ❌ Dialog with ≠ 2 buttons (dialogs must have exactly two choices)
+- ❌ Form with buttons (forms have their own submit button)
+
 ## Basic Properties
 
 ### `title`
@@ -453,30 +466,26 @@ Events support these action types:
   message: "Event data string"
 ```
 
-## Complete Example
+## Page Type Examples
+
+### Content Page Example
 
 ```yaml
 ---
-title: "Complete Example Page"
+title: "Tutorial Overview"
 showInSearch: true
 associated_block: "minecraft:lectern"
 
 # Page events
 on_first_open:
   - action: "set_property"
-    property: { name: "example_page_visited", scope: "player" }
+    property: { name: "tutorial_visited", scope: "player" }
     value: "true"
 
 on_open:
   - action: "increment_property"
-    property: { name: "example_page_views", scope: "player" }
+    property: { name: "tutorial_views", scope: "player" }
 
-on_close:
-  - action: "set_property"
-    property: { name: "last_example_visit", scope: "player" }
-    value: "{{parser:current_time}}"
-
-# Interactive elements
 buttons:
   - text: "Next: {{p:next_page_title|Advanced}}"
     action: "navigateTo:advanced"
@@ -489,51 +498,78 @@ buttons:
             value: "true"
       - "navigateTo:main"
 
-fields:
-  - type: "textField"
-    label: "Notes for {{c:player_name}}:"
-    property: { name: "example_notes", scope: "player" }
-    placeholder: "Enter your notes here..."
-    tooltip: "These notes will be saved automatically"
-    
-  - type: "toggle"
-    label: "Mark as important"
-    property: { name: "example_important", scope: "player" }
-    default: false
-
-# Form submission
-on_submit_action: "save_example_data"
-
 # Conditional versions
 versions:
   - value: "true"
-    title: "Example Page (Completed)"
+    title: "Tutorial Overview (Completed)"
     body: "You've already completed this section!"
   - value: "false"
-    title: "Example Page (New)"
+    title: "Tutorial Overview"
     body: "Welcome to this new section!"
 
 version_control_property:
-  name: "example_page_visited"
+  name: "tutorial_completed"
   scope: "player"
   defaultValue: "false"
-
-# Nested pages
-children:
-  - title: "Sub-example 1"
-    body: "This is a nested page"
-    buttons:
-      - text: "Back to Example"
-        action: "back"
 ---
 
-# Example Page Content
+**Tutorial Overview**
 
-This is the markdown content that appears if no `body` is specified in frontmatter.
+This page demonstrates a content page with buttons and conditional versions.
 
-You can use **markdown formatting** and {{p:example_notes|property placeholders}}.
+Progress saved: {{p:progress_saved|No}}
+```
 
-Current status: {{p:example_important|Not marked}} as important.
+### Form Page Example
+
+```yaml
+---
+title: "Player Feedback Form"
+on_submit_action: "save_feedback"
+
+fields:
+  - type: "textField"
+    label: "Feedback for {{c:player_name}}:"
+    property: { name: "player_feedback", scope: "player" }
+    placeholder: "Enter your feedback here..."
+    tooltip: "Your feedback helps us improve the server"
+    
+  - type: "slider"
+    label: "Server Rating (1-10):"
+    property: { name: "server_rating", scope: "player" }
+    min: 1
+    max: 10
+    step: 1
+    default: 5
+    
+  - type: "toggle"
+    label: "Recommend to friends"
+    property: { name: "would_recommend", scope: "player" }
+    default: true
+---
+
+**Player Feedback**
+
+We value your feedback! Please fill out the form above.
+
+Your current rating: {{p:server_rating|Not set}}
+```
+
+### Dialog Page Example
+
+```yaml
+---
+title: "Delete Confirmation"
+buttons:
+  - text: "Yes, Delete"
+    action: "delete_player_data"
+  - text: "Cancel"
+    action: "back"
+---
+
+**Are you sure you want to delete all your player data?**
+
+This action cannot be undone. All your progress, settings, and achievements will be permanently lost.
 ```
 
 ## Validation Rules

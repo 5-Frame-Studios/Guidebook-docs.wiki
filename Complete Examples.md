@@ -185,7 +185,7 @@ Completion Status: {{p:tutorial_basics_completed|Not Complete}}
 Click "Mark as Complete" when you've read everything!
 ```
 
-### Settings Page
+### Settings Form Page (Form)
 ```markdown
 <!-- data/guidebook/settings.md -->
 ---
@@ -240,17 +240,6 @@ fields:
     options: ["UTC", "EST", "PST", "CET", "JST", "AEST"]
     default: 0
     tooltip: "Your local time zone for event scheduling"
-
-buttons:
-  - text: "Save Settings"
-    action: "back"
-    icon: "textures/ui/check"
-  - text: "Reset to Defaults"
-    action: "reset_player_settings"
-    icon: "textures/items/barrier"
-  - text: "Back to Main"
-    action: "navigateTo:main"
-    icon: "textures/ui/home"
 ---
 
 **Player Settings**
@@ -266,12 +255,56 @@ Customize your server experience below.
 **Announcements:** {{p:server_announcements|Enabled}}
 **Time Zone:** {{p:timezone|UTC}}
 
-Fill out the form above and click "Save Settings" to apply your changes.
+Fill out the form above. Your settings will be saved automatically when you navigate away from this page.
 
 **Note:** Some settings may require a server restart to take full effect.
 ```
 
-### Search Page
+### Settings Menu Page (Content)
+```markdown
+<!-- data/guidebook/settings-menu.md -->
+---
+title: "Settings Menu"
+buttons:
+  - text: "Edit Settings"
+    action: "navigateTo:settings"
+    icon: "textures/items/compass_item"
+  - text: "Reset to Defaults"
+    action: "navigateTo:settings-reset-confirm"
+    icon: "textures/items/barrier"
+  - text: "Back to Main"
+    action: "navigateTo:main"
+    icon: "textures/ui/home"
+---
+
+**Settings Menu**
+
+Choose an option below:
+
+**Current Settings Summary:**
+**Display Name:** {{p:display_name|{{c:player_name}}}}
+**Language:** {{p:language|English}}
+**Chat Volume:** {{p:chat_volume|70}}%
+```
+
+### Settings Reset Confirmation (Dialog)
+```markdown
+<!-- data/guidebook/settings-reset-confirm.md -->
+---
+title: "Reset Settings"
+buttons:
+  - text: "Yes, Reset All"
+    action: "reset_player_settings"
+  - text: "Cancel"
+    action: "back"
+---
+
+**Are you sure you want to reset all settings to their default values?**
+
+This action cannot be undone. All your customized settings will be lost.
+```
+
+### Search Page (Form)
 ```markdown
 <!-- data/guidebook/search.md -->
 ---
@@ -284,14 +317,6 @@ fields:
     property: { name: "search_term", scope: "player" }
     placeholder: "Enter keywords to search..."
     tooltip: "Search through all guidebook pages for information"
-
-buttons:
-  - text: "Search"
-    action: "search"
-    icon: "textures/items/spyglass"
-  - text: "Back to Main"
-    action: "navigateTo:main"
-    icon: "textures/ui/home"
 ---
 
 **Search Guidebook**
@@ -308,7 +333,29 @@ Search count: {{p:search_count|0}}
 **Rules:** Search for rules or policy
 **Settings:** Search for settings or config
 
-Enter your search term above and click "Search" to find relevant pages.
+Enter your search term above. The search will execute automatically when you navigate away from this page.
+```
+
+### Search Results Page (Content)
+```markdown
+<!-- data/guidebook/search-results.md -->
+---
+title: "Search Results"
+buttons:
+  - text: "New Search"
+    action: "navigateTo:search"
+    icon: "textures/items/spyglass"
+  - text: "Back to Main"
+    action: "navigateTo:main"
+    icon: "textures/ui/home"
+---
+
+**Search Results for "{{p:search_term|none}}"**
+
+**Results:**
+{{p:search_results|No results found. Try different keywords.}}
+
+**Search again or return to the main menu using the buttons above.**
 ```
 
 ## Example 2: TypeScript Integration

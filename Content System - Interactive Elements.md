@@ -2,6 +2,16 @@
 
 Interactive elements make your guidebook pages dynamic and engaging. This guide covers buttons and form fields in detail.
 
+## Important Page Type Constraint
+
+**You cannot mix buttons and fields on the same page.** Pages must be exactly one of these types:
+
+- **Content Page**: Has `buttons` (and optional body content) for navigation and actions
+- **Form Page**: Has `fields` (and optional body content) for data collection only  
+- **Dialog Page**: Has exactly 2 `buttons` (and body content) for confirmation dialogs
+
+Forms automatically submit when navigating away - no submit button is needed or allowed.
+
 ## Buttons
 
 Buttons allow players to trigger actions, navigate between pages, and interact with your guidebook.
@@ -426,7 +436,9 @@ guidebook.registerAction("save_settings", (player, formValues) => {
 });
 ```
 
-## Complete Interactive Page Example
+## Complete Interactive Examples
+
+### Form Page Example
 
 ```yaml
 ---
@@ -477,30 +489,64 @@ fields:
       - property: { name: "notifications", scope: "player" }
         value: true
     tooltip: "WARNING: This will reset all your settings to defaults!"
-
-buttons:
-  - text: "Save Configuration"
-    action: "back"
-    icon: "textures/ui/check"
-  - text: "Cancel"
-    action: "back"
-    icon: "textures/ui/cancel"
-  - text: "Reset to Defaults"
-    action: "reset_player_config"
-    icon: "textures/items/barrier"
 ---
 
-# Player Configuration
+**Player Configuration**
 
 Configure your personal settings below:
 
 **Current Settings:**
-- Display Name: {{p:display_name|{{c:player_name}}}}
-- Language: {{p:language|English}}
-- UI Scale: {{p:ui_scale|100}}%
-- Notifications: {{p:notifications|Enabled}}
+Display Name: {{p:display_name|{{c:player_name}}}}
+Language: {{p:language|English}}
+UI Scale: {{p:ui_scale|100}}%
+Notifications: {{p:notifications|Enabled}}
 
-Fill out the form above and click "Save Configuration" when done.
+Fill out the form above. Your configuration will be saved automatically when you navigate away from this page.
+```
+
+### Content Page Example
+
+```yaml
+---
+title: "Configuration Menu"
+buttons:
+  - text: "Edit Configuration"
+    action: "navigateTo:player-config"
+    icon: "textures/ui/check"
+  - text: "Reset to Defaults"
+    action: "navigateTo:config-reset-confirm"
+    icon: "textures/items/barrier"
+  - text: "Back to Main"
+    action: "navigateTo:main"
+    icon: "textures/ui/cancel"
+---
+
+**Configuration Menu**
+
+Choose an option below:
+
+**Current Settings Summary:**
+Display Name: {{p:display_name|{{c:player_name}}}}
+Language: {{p:language|English}}
+UI Scale: {{p:ui_scale|100}}%
+Notifications: {{p:notifications|Enabled}}
+```
+
+### Dialog Page Example
+
+```yaml
+---
+title: "Reset Configuration"
+buttons:
+  - text: "Yes, Reset All"
+    action: "reset_player_config"
+  - text: "Cancel"
+    action: "back"
+---
+
+**Are you sure you want to reset all configuration settings to their default values?**
+
+This action cannot be undone. All your customized settings will be lost.
 ```
 
 ## Best Practices
