@@ -1,89 +1,275 @@
 # Installation & Setup
 
-This guide will help you integrate the Guidebook system into your Minecraft Bedrock Edition project. 
-If you use the add-on template (all new projects do this) this has already been done for you and you can skip this page. 
+This guide will help you integrate the Guidebook system into your Minecraft Bedrock Edition project using Regolith.
 
 ## Prerequisites
 
-- Minecraft Bedrock Edition behavior pack project
-- TypeScript support (recommended)
-- Node.js and npm (for the Python markdown processor)
+1. **A Regolith project** - You must have a Regolith-based Minecraft Bedrock project
+2. **The Guidebook filter** - Available through the Regolith filter system
+3. **Node.js and npm** - For installing the Guidebook package
 
 ## Installation Steps
 
-### 1. Copy the Guidebook System
+### 1. Install the Guidebook Package
 
-Copy the entire `src` directory from the Guidebook project into your behavior pack's scripts folder:
+First, install the Guidebook package using npm:
 
-```
-your-behavior-pack/
-├── scripts/
-│   ├── guidebook/           # <- Copy this entire directory
-│   │   ├── core/
-│   │   ├── types.ts
-│   │   └── Guidebook.ts
-│   └── main.ts              # Your main script file
+```bash
+npm add @5-frame-studios/guidebook
 ```
 
-### 2. Install Dependencies
+> **Note:** If the npm command fails due to authentication issues, contact `hallis` on Discord for assistance.
 
-The Guidebook system requires the following Minecraft modules:
+### 2. Add Guidebook Filter to Regolith Config
+
+Open your `config.json` file and add the `guidebook-gen` filter to your `filterDefinitions`:
 
 ```json
 {
-  "dependencies": {
-    "@minecraft/server": "^1.8.0",
-    "@minecraft/server-ui": "^1.2.0"
-  }
+    "$schema": "https://raw.githubusercontent.com/Bedrock-OSS/regolith-schemas/main/config/v1.4.json",
+    "author": "Your Name",
+    "name": "Your Project",
+    "packs": {
+        "behaviorPack": "./packs/BP",
+        "resourcePack": "./packs/RP"
+    },
+    "regolith": {
+        "dataPath": "./packs/data",
+        "filterDefinitions": {
+            "guidebook-gen": {
+                "script": "filters/guidebook/main.py",
+                "runWith": "python"
+            }
+        },
+        "formatVersion": "1.4.0",
+        "profiles": {
+            "build": {
+                "export": {
+                    "target": "local"
+                },
+                "filters": [
+                    {
+                        "filter": "guidebook-gen",
+                        "settings": {
+                            "output": "BP/scripts/guidebook_data.json"
+                        }
+                    }
+                ]
+            }
+        }
+    }
 }
 ```
 
-### 3. Set Up the Python Processor
+### 3. Add to All Desired Profiles
 
-The Python script processes your markdown files into JSON. You'll need:
+Add the `guidebook-gen` filter to all profiles where you want it to run. Here's an example with both `build` and `dev` profiles:
 
-```bash
-pip install frontmatter
+```json
+{
+    "regolith": {
+        "profiles": {
+            "build": {
+                "export": {
+                    "bpName": "'PN BP'",
+                    "rpName": "'PN RP'",
+                    "target": "local"
+                },
+                "filters": [
+                    {
+                        "filter": "guidebook-gen",
+                        "settings": {
+                            "output": "BP/scripts/guidebook_data.json"
+                        }
+                    }
+                ]
+            },
+            "dev": {
+                "export": {
+                    "bpName": "'PN BP - DEV'",
+                    "build": "standard",
+                    "readOnly": false,
+                    "rpName": "'PN RP - DEV'",
+                    "target": "development"
+                },
+                "filters": [
+                    {
+                        "filter": "guidebook-gen",
+                        "settings": {
+                            "output": "BP/scripts/guidebook_data.json"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
 ```
 
-Create a `tools` directory in your project root and add the Python script:
+### 4. Create Empty JSON File
+
+Create an empty JSON file at the same location as specified in your filter's output setting. For the example above, create `BP/scripts/guidebook_data.json` with the following content:
+
+```json
+{}
+```
+
+### 5. Create Minimal Main Guidebook File
+
+Create a minimal `main.md` file inside `data/guidebook/` directory:
+
+```markdown
+---
+title: Guidebook!
+---
+
+All great content starts with a blank canvas...
+... or I suppose in this case an almost blank server ui!
+```
+
+Your project structure should look like this:
 
 ```
 your-project/
-├── tools/
-│   └── guidebook-gen.py    # The Python processor script
-├── data/
-│   └── guidebook/          # Your markdown files go here
-└── packs/
-    └── behavior/
-        └── scripts/
+├── config.json
+├── packs/
+│   ├── data/
+│   │   └── guidebook/
+│   │       └── main.md
+│   └── BP/
+│       └── scripts/
+│           └── guidebook_data.json    # Empty JSON file: {}
+├── filters/
+│   └── guidebook/
+│       └── main.py
+└── node_modules/
+    └── @5-frame-studios/
+        └── guidebook/
 ```
 
-### 4. Basic Integration
+## Complete Example Configuration
 
-In your main script file, import and initialize the Guidebook system:
+Here's a complete example of a `config.json` file with the Guidebook filter properly configured:
 
-```typescript
-// main.ts
-import { world } from "@minecraft/server";
-import { Guidebook } from "./guidebook/Guidebook";
-
-// Import your generated JSON data
-import guidebookData from "./guidebook.json";
-
-// Initialize the guidebook
-const guidebook = new Guidebook(guidebookData, {
-    debugMode: true,  // Enable during development
-    logLevel: "info"
-});
-
-// Initialize the system
-world.afterEvents.worldInitialize.subscribe(() => {
-    guidebook.init();
-});
+```json
+{
+    "$schema": "https://raw.githubusercontent.com/Bedrock-OSS/regolith-schemas/main/config/v1.4.json",
+    "author": "5 Frame Studios",
+    "name": "",
+    "packs": {
+        "behaviorPack": "./packs/BP",
+        "resourcePack": "./packs/RP"
+    },
+    "regolith": {
+        "dataPath": "./packs/data",
+        "filterDefinitions": {
+            "apply_version": {
+                "runWith": "python",
+                "script": "filters/apply_version/main.py"
+            },
+            "gametests": {
+                "url": "github.com/Bedrock-OSS/regolith-filters",
+                "version": "1.7.3"
+            },
+            "link_manifests": {
+                "url": "github.com/Hatchibombotar/useful-regolith-filters",
+                "version": "0.0.2"
+            },
+            "guidebook-gen": {
+                "script": "filters/guidebook/main.py",
+                "runWith": "python"
+            }
+        },
+        "formatVersion": "1.4.0",
+        "profiles": {
+            "build": {
+                "export": {
+                    "bpName": "'PN BP'",
+                    "rpName": "'PN RP'",
+                    "target": "local"
+                },
+                "filters": [
+                    {
+                        "filter": "apply_version"
+                    },
+                    {
+                        "filter": "link_manifests"
+                    },
+                    {
+                        "filter": "guidebook-gen",
+                        "settings": {
+                            "output": "BP/scripts/guidebook_data.json"
+                        }
+                    },
+                    {
+                        "filter": "gametests",
+                        "settings": {
+                            "buildOptions": {
+                                "bundle": true,
+                                "entryPoints": [
+                                    "BP/scripts/main.ts"
+                                ],
+                                "format": "esm",
+                                "minify": false,
+                                "target": "es2020"
+                            },
+                            "moduleUUID": "7f2f8659-b7f0-4369-99cd-e5ef1c902ba4",
+                            "modules": [
+                                "@minecraft/server@2.0.0",
+                                "@minecraft/server-ui@2.0.0"
+                            ]
+                        }
+                    }
+                ]
+            },
+            "dev": {
+                "export": {
+                    "bpName": "'PN BP - DEV'",
+                    "build": "standard",
+                    "readOnly": false,
+                    "rpName": "'PN RP - DEV'",
+                    "target": "development"
+                },
+                "filters": [
+                    {
+                        "filter": "apply_version"
+                    },
+                    {
+                        "filter": "link_manifests"
+                    },
+                    {
+                        "filter": "guidebook-gen",
+                        "settings": {
+                            "output": "BP/scripts/guidebook_data.json"
+                        }
+                    },
+                    {
+                        "filter": "gametests",
+                        "settings": {
+                            "buildOptions": {
+                                "bundle": true,
+                                "entryPoints": [
+                                    "BP/scripts/main.ts"
+                                ],
+                                "format": "esm",
+                                "minify": false,
+                                "target": "es2020"
+                            },
+                            "moduleUUID": "7f2f8659-b7f0-4369-99cd-e5ef1c902ba4",
+                            "modules": [
+                                "@minecraft/server@2.0.0",
+                                "@minecraft/server-ui@2.0.0"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}
 ```
 
-### 5. Create Your First Guidebook Item
+## Create Your First Guidebook Item
 
 Add a guidebook item to your behavior pack:
 
@@ -112,122 +298,16 @@ Add a guidebook item to your behavior pack:
 }
 ```
 
-## Project Structure
-
-Your final project structure should look like this:
-
-```
-your-project/
-├── tools/
-│   └── guidebook-gen.py
-├── data/
-│   └── guidebook/
-│       ├── main.md
-│       ├── tutorial/
-│       │   ├── main.md
-│       │   └── basics.md
-│       └── reference/
-│           └── commands.md
-├── packs/
-│   └── behavior/
-│       ├── items/
-│       │   └── guidebook.json
-│       └── scripts/
-│           ├── guidebook/
-│           │   ├── core/
-│           │   ├── types.ts
-│           │   └── Guidebook.ts
-│           ├── guidebook.json    # Generated by Python script
-│           └── main.ts
-```
-
-## Build Process
-
-### 1. Write Markdown Content
-
-Create your guidebook content in the `data/guidebook/` directory:
-
-```markdown
-<!-- data/guidebook/main.md -->
----
-title: "Welcome to My Guidebook"
-buttons:
-  - text: "Tutorial"
-    action: "navigateTo:tutorial"
-  - text: "Reference"
-    action: "navigateTo:reference"
----
-
-# Welcome!
-
-This is your main guidebook page. Use the buttons above to navigate.
-```
-
-### 2. Generate JSON
-
-Run the Python script to process your markdown files:
-
-```bash
-python tools/guidebook-gen.py '{"output": "packs/behavior/scripts/guidebook.json"}'
-```
-
-### 3. Build and Test
-
-Build your behavior pack and test in Minecraft:
-
-1. Give yourself the guidebook item: `/give @s your_namespace:guidebook`
-2. Use the item to open the guidebook
-3. Enable debug mode to access developer tools
-
-## Configuration Options
-
-### Guidebook Options
-
-```typescript
-const guidebook = new Guidebook(data, {
-    debugMode: false,           // Enable debug tools and logging
-    logLevel: "warn"           // Log level: "debug", "info", "warn", "error"
-});
-```
-
-### Python Script Options
-
-```bash
-# Basic usage
-python guidebook-gen.py '{}'
-
-# Custom output location
-python guidebook-gen.py '{"output": "custom/path/guidebook.json"}'
-
-# The script automatically looks for markdown files in data/guidebook/
-```
-
 ## Next Steps
 
-- [Quick Start Guide](./Getting%20Started-%20Quick%20Start.md) - Create your first interactive page
-- [Basic Concepts](./Getting%20Started%20-%20Concepts.md) - Understand the core concepts
-- [Content System Overview](./Content%20System.md) - Learn all configuration options
+1. Run `regolith run` to build your project
+2. The guidebook filter will process your markdown files and generate the JSON data
+3. Test your guidebook in-game by giving yourself the guidebook item
+4. Continue to the [Quick Start](Getting%20Started-%20Quick%20Start) guide to learn how to create content
 
 ## Troubleshooting
 
-### Common Issues
-
-**Guidebook item doesn't work:**
-- Make sure you called `guidebook.init()` after world initialization
-- Check that the custom component ID matches (`guide:is_guidebook`)
-- Verify the JSON data is properly imported
-
-**Python script fails:**
-- Install required dependencies: `pip install frontmatter`
-- Check that the `data/guidebook/` directory exists
-- Ensure markdown files have valid frontmatter
-
-**TypeScript compilation errors:**
-- Verify all required Minecraft modules are installed
-- Check import paths are correct
-- Ensure TypeScript configuration supports JSON imports
-
-**Pages don't display correctly:**
-- Enable debug mode to see detailed logging
-- Check browser console for error messages
-- Verify frontmatter syntax is valid YAML 
+- **npm authentication fails**: Contact `hallis` on Discord for help with package access
+- **Filter not found**: Ensure the guidebook filter is properly installed in your `filters/` directory
+- **Empty output**: Make sure your `main.md` file exists in `data/guidebook/` and has valid frontmatter
+- **JSON errors**: Verify that your empty JSON file contains valid JSON: `{}` 
