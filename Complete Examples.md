@@ -494,7 +494,6 @@ world.beforeEvents.chatSend.subscribe((event) => {
   }
 });
 
-export { guidebook };
 ```
 
 **Example 3: Advanced Features**
