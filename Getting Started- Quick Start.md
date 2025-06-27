@@ -92,12 +92,6 @@ fields:
     property: { name: "language", scope: "player" }
     options: ["English", "Spanish", "French", "German"]
     default: 0
-
-buttons:
-  - text: "Save Settings"
-    action: "back"
-  - text: "Reset to Defaults"
-    action: "reset_settings"
 ---
 ```
 
