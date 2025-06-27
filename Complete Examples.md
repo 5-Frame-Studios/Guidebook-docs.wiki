@@ -241,23 +241,6 @@ fields:
     default: 0
     tooltip: "Your local time zone for event scheduling"
 ---
-
-**Player Settings**
-
-Customize your server experience below.
-
-**Current Settings**
-**Display Name:** {{p:display_name|{{c:player_name}}}}
-**Language:** {{p:language|English}}
-**Chat Volume:** {{p:chat_volume|70}}%
-**Join/Leave Messages:** {{p:join_leave_messages|Enabled}}
-**Private Messages:** {{p:allow_private_messages|Enabled}}
-**Announcements:** {{p:server_announcements|Enabled}}
-**Time Zone:** {{p:timezone|UTC}}
-
-Fill out the form above. Your settings will be saved automatically when you navigate away from this page.
-
-**Note:** Some settings may require a server restart to take full effect.
 ```
 
 ### Settings Menu Page (Content)
