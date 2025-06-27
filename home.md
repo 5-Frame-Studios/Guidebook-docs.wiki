@@ -26,35 +26,35 @@ guidebook.open(player);
 ## 📚 Documentation Structure
 
 ### Getting Started
-- [Installation & Setup](./getting-started/installation.md)
-- [Quick Start Guide](./getting-started/quick-start.md)
-- [Basic Concepts](./getting-started/concepts.md)
+- [Installation & Setup](./getting-started/installation)
+- [Quick Start Guide](./getting-started/quick-start)
+- [Basic Concepts](./getting-started/concepts)
 
 ### Markdown Guide
-- [Frontmatter Reference](./markdown/frontmatter.md)
-- [Page Structure](./markdown/page-structure.md)
-- [Interactive Elements](./markdown/interactive-elements.md)
-- [Property System](./markdown/properties.md)
-- [Text Placeholders](./markdown/text-placeholders.md)
+- [Frontmatter Reference](./markdown/frontmatter)
+- [Page Structure](./markdown/page-structure)
+- [Interactive Elements](./markdown/interactive-elements)
+- [Property System](./markdown/properties)
+- [Text Placeholders](./markdown/text-placeholders)
 
 ### Developer API
-- [Core API Reference](./api/core-api.md)
-- [Manager APIs](./api/managers.md)
-- [Custom Actions](./api/custom-actions.md)
-- [Text Parsers](./api/text-parsers.md)
-- [Event Hooks](./api/event-hooks.md)
-- [Item Integration](./api/item-integration.md)
+- [Core API Reference](./api/core-api)
+- [Manager APIs](./api/managers)
+- [Custom Actions](./api/custom-actions)
+- [Text Parsers](./api/text-parsers)
+- [Event Hooks](./api/event-hooks)
+- [Item Integration](./api/item-integration)
 
 ### Advanced Features
-- [Search System](./advanced/search.md)
-- [Page Versioning](./advanced/versioning.md)
-- [Debug Tools](./advanced/debugging.md)
-- [Property Management](./advanced/properties.md)
+- [Search System](./advanced/search)
+- [Page Versioning](./advanced/versioning)
+- [Debug Tools](./advanced/debugging)
+- [Property Management](./advanced/properties)
 
 ### Examples & Recipes
-- [Common Patterns](./examples/patterns.md)
-- [Complete Examples](./examples/complete.md)
-- [Tutorial System](./examples/tutorial-system.md)
-- [Settings System](./examples/settings-system.md)
+- [Common Patterns](./examples/patterns)
+- [Complete Examples](./examples/complete)
+- [Tutorial System](./examples/tutorial-system)
+- [Settings System](./examples/settings-system)
 
 *This documentation covers both the markdown authoring system and the TypeScript developer API.* 
