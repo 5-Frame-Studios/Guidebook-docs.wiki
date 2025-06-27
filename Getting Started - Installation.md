@@ -6,9 +6,8 @@ All new projects uses this and it comes with all this done for you.
 
 ## Prerequisites
 
-1. **A Regolith project** - You must have a Regolith-based Minecraft Bedrock project
-2. **The Guidebook filter** - Available through the Regolith filter system
-3. **Node.js and npm** - For installing the Guidebook package
+1. **A Regolith project** - You must have a Regolith-based Minecraft Bedrock project with scripting and the ability to add npm packages
+2. **The Guidebook filter** 
 
 ## Installation Steps
 
@@ -129,147 +128,24 @@ All great content starts with a blank canvas...
 ... or I suppose in this case an almost blank server ui!
 ```
 
-Your project structure should look like this:
+## Integrate in Your Main Script
 
-```
-your-project/
-├── config.json
-├── packs/
-│   ├── data/
-│   │   └── guidebook/
-│   │       └── main.md
-│   └── BP/
-│       └── scripts/
-│           └── guidebook_data.json    # Empty JSON file: {}
-├── filters/
-│   └── guidebook/
-│       └── main.py
-└── node_modules/
-    └── @5-frame-studios/
-        └── guidebook/
+You need to set up the Guidebook system in your main TypeScript file. Create or update your `main.ts` file in your behavior pack's scripts directory:
+
+```typescript
+// BP/scripts/main.ts
+import { Logger } from "@5-frame-studios/logger";
+import { Guidebook, GuidebookData } from "@5-frame-studios/guidebook";
+import guidebookJson from "./guidebook_data.json";
+
+// Make a new guidebook instance and load in an empty json file, this will be replaced at runtime by the guidebook filter!
+const guidebook = new Guidebook(guidebookJson as GuidebookData);
+
+// Running init() will register the custom item component "guide:is_guidebook". Add this custom component to an item to make it trigger the guidebook when used.
+guidebook.init();
 ```
 
-## Complete Example Configuration
-
-Here's a complete example of a `config.json` file with the Guidebook filter properly configured:
-
-```json
-{
-    "$schema": "https://raw.githubusercontent.com/Bedrock-OSS/regolith-schemas/main/config/v1.4.json",
-    "author": "5 Frame Studios",
-    "name": "",
-    "packs": {
-        "behaviorPack": "./packs/BP",
-        "resourcePack": "./packs/RP"
-    },
-    "regolith": {
-        "dataPath": "./packs/data",
-        "filterDefinitions": {
-            "apply_version": {
-                "runWith": "python",
-                "script": "filters/apply_version/main.py"
-            },
-            "gametests": {
-                "url": "github.com/Bedrock-OSS/regolith-filters",
-                "version": "1.7.3"
-            },
-            "link_manifests": {
-                "url": "github.com/Hatchibombotar/useful-regolith-filters",
-                "version": "0.0.2"
-            },
-            "guidebook-gen": {
-                "script": "filters/guidebook/main.py",
-                "runWith": "python"
-            }
-        },
-        "formatVersion": "1.4.0",
-        "profiles": {
-            "build": {
-                "export": {
-                    "bpName": "'PN BP'",
-                    "rpName": "'PN RP'",
-                    "target": "local"
-                },
-                "filters": [
-                    {
-                        "filter": "apply_version"
-                    },
-                    {
-                        "filter": "link_manifests"
-                    },
-                    {
-                        "filter": "guidebook-gen",
-                        "settings": {
-                            "output": "BP/scripts/guidebook_data.json"
-                        }
-                    },
-                    {
-                        "filter": "gametests",
-                        "settings": {
-                            "buildOptions": {
-                                "bundle": true,
-                                "entryPoints": [
-                                    "BP/scripts/main.ts"
-                                ],
-                                "format": "esm",
-                                "minify": false,
-                                "target": "es2020"
-                            },
-                            "moduleUUID": "7f2f8659-b7f0-4369-99cd-e5ef1c902ba4",
-                            "modules": [
-                                "@minecraft/server@2.0.0",
-                                "@minecraft/server-ui@2.0.0"
-                            ]
-                        }
-                    }
-                ]
-            },
-            "dev": {
-                "export": {
-                    "bpName": "'PN BP - DEV'",
-                    "build": "standard",
-                    "readOnly": false,
-                    "rpName": "'PN RP - DEV'",
-                    "target": "development"
-                },
-                "filters": [
-                    {
-                        "filter": "apply_version"
-                    },
-                    {
-                        "filter": "link_manifests"
-                    },
-                    {
-                        "filter": "guidebook-gen",
-                        "settings": {
-                            "output": "BP/scripts/guidebook_data.json"
-                        }
-                    },
-                    {
-                        "filter": "gametests",
-                        "settings": {
-                            "buildOptions": {
-                                "bundle": true,
-                                "entryPoints": [
-                                    "BP/scripts/main.ts"
-                                ],
-                                "format": "esm",
-                                "minify": false,
-                                "target": "es2020"
-                            },
-                            "moduleUUID": "7f2f8659-b7f0-4369-99cd-e5ef1c902ba4",
-                            "modules": [
-                                "@minecraft/server@2.0.0",
-                                "@minecraft/server-ui@2.0.0"
-                            ]
-                        }
-                    }
-                ]
-            }
-        }
-    }
-}
-```
+> **Important:** The JSON file you import should match the output path you specified in your filter settings. In this example, we're importing `guidebook_data.json` which matches the output setting `"BP/scripts/guidebook_data.json"`.
 
 ## Create Your First Guidebook Item
 
