@@ -128,6 +128,24 @@ All great content starts with a blank canvas...
 ... or I suppose in this case an almost blank server ui!
 ```
 
+## Supported Text Formatting
+
+The Guidebook filter converts specific markdown syntax to Minecraft formatting codes for display in the Minecraft UI. **This is not a full markdown renderer** - it only supports the following formatting:
+
+### Supported Formatting:
+- `**bold text**` → Bold text (§l formatting code)
+- `*italic text*` → Italic text (§o formatting code)
+- `__underlined text__` → Underlined text (§n formatting code)
+- `~~strikethrough text~~` → Strikethrough text (§m formatting code)
+- `` `code text` `` → Gray colored text (§7 formatting code)
+- `[link text](url)` → Just the link text (URL is removed)
+
+### Important Notes:
+- Content is rendered in Minecraft's UI system, not as web content
+- Complex markdown features like headers, lists, tables, images, etc. are **NOT supported**
+- The filter processes your markdown files and converts them to JSON data that displays in Minecraft
+- All formatting uses Minecraft's built-in formatting codes for display
+
 ## Integrate in Your Main Script
 
 You need to set up the Guidebook system in your main TypeScript file. Create or update your `main.ts` file in your behavior pack's scripts directory:
