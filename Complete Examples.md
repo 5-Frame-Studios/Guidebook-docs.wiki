@@ -264,10 +264,14 @@ buttons:
 
 Choose an option below:
 
-**Current Settings Summary:**
+**Current Settings**
 **Display Name:** {{p:display_name|{{c:player_name}}}}
 **Language:** {{p:language|English}}
 **Chat Volume:** {{p:chat_volume|70}}%
+**Join/Leave Messages:** {{p:join_leave_messages|Enabled}}
+**Private Messages:** {{p:allow_private_messages|Enabled}}
+**Announcements:** {{p:server_announcements|Enabled}}
+**Time Zone:** {{p:timezone|UTC}}
 ```
 
 ### Settings Reset Confirmation (Dialog)
