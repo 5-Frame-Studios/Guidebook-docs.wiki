@@ -1,6 +1,8 @@
 # Installation & Setup
 
 This guide will help you integrate the Guidebook system into your Minecraft Bedrock Edition project using Regolith.
+Note; if you use the add-on template from 5-frame-studios you do not need to follow this guide.
+All new projects uses this and it comes with all this done for you.
 
 ## Prerequisites
 
