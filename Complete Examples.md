@@ -461,9 +461,8 @@ guidebook.eventManager.onPageOpen("*", (player) => {
 });
 
 // Initialize system
-world.afterEvents.worldInitialize.subscribe(() => {
-  guidebook.init();
-  
+guidebook.init();
+world.afterEvents.worldInitialize.subscribe(() => {  
   // Set server name
   guidebook.propertyManager.setProperty(world.getAllPlayers()[0] || null, { name: "server_name", scope: "world" }, "Awesome Minecraft Server");
   
