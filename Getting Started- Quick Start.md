@@ -99,16 +99,6 @@ buttons:
   - text: "Reset to Defaults"
     action: "reset_settings"
 ---
-
-**Settings**
-
-Configure your preferences below:
-
-**Current Settings:**
-Display Name: {{p:display_name|{{c:player_name}}}}
-Notifications: {{p:notifications_enabled|true}}
-Volume: {{p:volume_level|50}}%
-Language: {{p:language|English}}
 ```
 
 ## Step 4: Initialize in TypeScript
@@ -141,9 +131,7 @@ guidebook.registerAction("reset_settings", (player) => {
     guidebook.navigateTo(player, "settings");
 });
 
-world.afterEvents.worldInitialize.subscribe(() => {
-    guidebook.init();
-});
+guidebook.init();
 ```
 
 ## Step 5: Generate JSON Data
@@ -274,6 +262,9 @@ Are you sure you want to perform this action? This cannot be undone.
 **Resources**
 
 [Content System Overview](./Content%20System) - All configuration options
+
 [Interactive Elements](./Content%20System%20-%20Interactive%20Elements) - Buttons and form fields
+
 [Text Placeholders](./Content%20System%20-%20Text%20Placeholders) - Dynamic data management
+
 [API Reference](./Api) - Register custom behavior 
