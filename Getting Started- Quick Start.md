@@ -164,7 +164,7 @@ world.afterEvents.worldInitialize.subscribe(() => {
 4. **Fill out the settings** form and save
 5. **Check dynamic content** updates based on your inputs
 
-**Next Steps**
+## Next Steps
 
 **Add More Interactivity**
 
