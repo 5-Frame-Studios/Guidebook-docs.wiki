@@ -174,11 +174,9 @@ fields:
     property: { name: "search_term", scope: "player" }
     placeholder: "Enter search term..."
 ---
-
-**Search the Guidebook**
-
-Enter your search term above. The search will execute automatically when you navigate away from this page.
 ```
+
+The search will execute automatically when the player clicks 'Submit'.
 
 **Create Conditional Content**
 
