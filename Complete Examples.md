@@ -353,14 +353,6 @@ Enter your search term above. The search will execute automatically when you nav
 
 ```
 
-**Search Results for "{{p:search_term|none}}"**
-
-**Results:**
-{{p:search_results|No results found. Try different keywords.}}
-
-**Search again or return to the main menu using the buttons above.**
-```
-
 ## Example 2: TypeScript Integration
 
 Complete TypeScript setup with custom actions and text parsers.
