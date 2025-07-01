@@ -21,9 +21,15 @@ npm add @5-frame-studios/guidebook
 
 > **Note:** If the npm command fails due to authentication issues, contact `hallis` on Discord for assistance.
 
-### 2. Add Guidebook Filter to Regolith Config
+### 2. Install the Guidebook Filter
 
-Open your `config.json` file and add the `guidebook-gen` filter to your `filterDefinitions`:
+Install the Guidebook filter using Regolith:
+
+```bash
+regolith install github.com/5-frame-studios/filters/guidebook-gen
+```
+
+This will automatically add the filter to your `config.json` file. After running this command, your `filterDefinitions` section should look like this:
 
 ```json
 {
@@ -38,8 +44,8 @@ Open your `config.json` file and add the `guidebook-gen` filter to your `filterD
         "dataPath": "./packs/data",
         "filterDefinitions": {
             "guidebook-gen": {
-                "script": "filters/guidebook/main.py",
-                "runWith": "python"
+                "url": "github.com/5-frame-studios/filters",
+                "version": "6d8566adeeb37fcbd478f5fb82c3ea44e60faa82"
             }
         },
         "formatVersion": "1.4.0",
