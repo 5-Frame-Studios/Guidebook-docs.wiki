@@ -312,6 +312,18 @@ associated_block: "minecraft:crafting_table"
 
 When a player uses the guidebook item on a crafting table, this page will open directly.
 
+### `associated_item`
+**Type:** `string`  
+**Required:** No
+
+Item identifier that adds a "Get Item" button in creative mode, allowing the player to receive the specified item.
+
+```yaml
+associated_item: "minecraft:diamond"
+```
+
+When set and the player is in creative mode, a "Get Item" button appears, allowing the player to receive the specified item. Includes logic for handling item delivery and user feedback.
+
 ## Nested Pages
 
 ### `children`
@@ -475,6 +487,7 @@ Events support these action types:
 title: "Tutorial Overview"
 showInSearch: true
 associated_block: "minecraft:lectern"
+associated_item: "minecraft:diamond_sword"
 
 # Page events
 on_first_open:
